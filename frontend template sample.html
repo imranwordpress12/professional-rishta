@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Rishta — Matrimonial Bureau & Management System</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Admin Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            gold: '#B45309',
+                            rose: '#9F1239',
+                            dark: '#0F172A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-rose-800 selection:text-white">
+
+    <!-- ==================== GLOBAL WORKSPACE SWITCHER BAR ==================== -->
+    <div class="bg-slate-900 text-white text-xs py-2 px-4 sticky top-0 z-50 border-b border-slate-700 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-semibold tracking-wide uppercase text-slate-300">System Workspace Switcher:</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="switchPortal('public')" id="btn-portal-public" class="portal-btn px-3 py-1 rounded-full font-medium transition bg-rose-700 text-white">
+                    Public Website
+                </button>
+                <button onclick="switchPortal('male')" id="btn-portal-male" class="portal-btn px-3 py-1 rounded-full font-medium transition bg-slate-800 hover:bg-blue-600 text-slate-200">
+                    Male Dashboard (Blue)
+                </button>
+                <button onclick="switchPortal('female')" id="btn-portal-female" class="portal-btn px-3 py-1 rounded-full font-medium transition bg-slate-800 hover:bg-pink-600 text-slate-200">
+                    Female Dashboard (Pink)
+                </button>
+                <button onclick="switchPortal('admin')" id="btn-portal-admin" class="portal-btn px-3 py-1 rounded-full font-medium transition bg-slate-800 hover:bg-amber-600 text-slate-200">
+                    Admin Bureau Panel
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PUBLIC WEBSITE PORTAL                                              -->
+    <!-- ===================================================================== -->
+    <div id="portal-public" class="portal-view">
+        <!-- Top Contact Strip -->
+        <div class="bg-rose-950 text-rose-100 text-xs py-2 px-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+                <div class="flex flex-wrap items-center gap-4">
+                    <span class="flex items-center gap-1"><i data-lucide="phone" class="w-3.5 h-3.5 text-amber-400"></i> PTCL: 042-35761290</span>
+                    <span class="flex items-center gap-1"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400"></i> WhatsApp: +92 300 8451290</span>
+                    <span class="hidden md:flex items-center gap-1"><i data-lucide="mail" class="w-3.5 h-3.5 text-amber-400"></i> info@professionalrishta.pk</span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#bank-details" onclick="navigatePublic('bank')" class="hover:text-amber-300 underline">Official Bank Accounts</a>
+                    <span>|</span>
+                    <a href="#whatsapp-channel" onclick="showToast('Redirecting to Official WhatsApp Channel...', 'info')" class="text-emerald-300 font-medium hover:underline">Join WhatsApp Channel</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Public Header -->
+        <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-9 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-20">
+                    <!-- Brand Logo -->
+                    <a href="#" onclick="navigatePublic('home')" class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-800 to-amber-700 flex items-center justify-center text-white shadow-lg">
+                            <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">Professional <span class="text-rose-800">Rishta</span></span>
+                            <span class="text-[11px] font-medium text-slate-500 tracking-wider uppercase">Verified Matrimonial Bureau</span>
+                        </div>
+                    </a>
+
+                    <!-- Desktop Nav -->
+                    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-700">
+                        <button onclick="navigatePublic('home')" class="pub-nav hover:text-rose-800 transition font-semibold text-rose-800">Home</button>
+                        <button onclick="navigatePublic('about')" class="pub-nav hover:text-rose-800 transition">About Us</button>
+                        <button onclick="navigatePublic('services')" class="pub-nav hover:text-rose-800 transition">Our Services</button>
+                        <button onclick="navigatePublic('search')" class="pub-nav hover:text-rose-800 transition">Search Profiles</button>
+                        <button onclick="navigatePublic('packages')" class="pub-nav hover:text-rose-800 transition">Packages</button>
+                        <button onclick="navigatePublic('stories')" class="pub-nav hover:text-rose-800 transition">Success Stories</button>
+                        <button onclick="navigatePublic('support')" class="pub-nav hover:text-rose-800 transition">Help & Support</button>
+                    </nav>
+
+                    <!-- Auth Buttons -->
+                    <div class="hidden sm:flex items-center gap-3">
+                        <button onclick="openModal('loginModal')" class="px-4 py-2 text-sm font-semibold text-rose-800 hover:bg-rose-50 rounded-xl transition">Member Login</button>
+                        <button onclick="openModal('registerModal')" class="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-rose-800 to-rose-700 hover:from-rose-900 hover:to-rose-800 rounded-xl shadow-md transition">Register Free</button>
+                    </div>
+
+                    <!-- Mobile Hamburger -->
+                    <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Drawer -->
+            <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+                <button onclick="navigatePublic('home')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Home</button>
+                <button onclick="navigatePublic('about')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">About Us</button>
+                <button onclick="navigatePublic('services')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Our Services</button>
+                <button onclick="navigatePublic('search')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Search Profiles</button>
+                <button onclick="navigatePublic('packages')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Our Packages</button>
+                <button onclick="navigatePublic('stories')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Success Stories</button>
+                <button onclick="navigatePublic('bank')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Bank Account Details</button>
+                <button onclick="navigatePublic('support')" class="block w-full text-left py-2 px-3 rounded-lg hover:bg-rose-50 font-medium">Help & Support</button>
+                <div class="pt-2 flex gap-2">
+                    <button onclick="openModal('loginModal')" class="flex-1 py-2.5 border border-rose-800 text-rose-800 rounded-xl font-semibold text-sm">Login</button>
+                    <button onclick="openModal('registerModal')" class="flex-1 py-2.5 bg-rose-800 text-white rounded-xl font-semibold text-sm">Register</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- PUBLIC SUB-SECTIONS -->
+        <main id="public-content">
+            <!-- HOME VIEW -->
+            <section id="pub-sec-home" class="public-section">
+                <!-- Hero Section -->
+                <div class="relative bg-gradient-to-br from-rose-950 via-rose-900 to-slate-900 text-white overflow-hidden">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-300 text-xs font-semibold">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i> CNIC Verified & Admin Approved Proposals
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                                Dignified Matchmaking for <span class="text-amber-400">Respectable Families</span>
+                            </h1>
+                            <p class="text-lg text-rose-100/90 max-w-2xl leading-relaxed">
+                                Pakistan’s trusted matrimonial bureau combining traditional family values with strict privacy controls, manual CNIC verification, and consent-based WhatsApp contact disclosure.
+                            </p>
+                            <div class="flex flex-wrap gap-4 pt-2">
+                                <button onclick="openModal('registerModal')" class="px-7 py-3.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-2xl shadow-xl transition flex items-center gap-2">
+                                    Create Verified Profile <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="navigatePublic('search')" class="px-7 py-3.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold rounded-2xl transition">
+                                    Browse Approved Profiles
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
+                                <div><p class="text-2xl font-extrabold text-amber-400">14,800+</p><p class="text-xs text-rose-200">Verified Members</p></div>
+                                <div><p class="text-2xl font-extrabold text-amber-400">100%</p><p class="text-xs text-rose-200">CNIC Screened</p></div>
+                                <div><p class="text-2xl font-extrabold text-amber-400">3,420+</p><p class="text-xs text-rose-200">Blessed Marriages</p></div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Match Finder Card -->
+                        <div class="lg:col-span-5">
+                            <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100">
+                                <h2 class="text-xl font-bold text-slate-900 mb-1">Find Your Life Partner</h2>
+                                <p class="text-xs text-slate-500 mb-5">Search exclusively among admin-approved & active profiles</p>
+                                <form onsubmit="event.preventDefault(); navigatePublic('search');" class="space-y-4">
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 mb-1">Looking For</label>
+                                            <select id="hero-gender" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-rose-700 outline-none">
+                                                <option value="female">Bride (Female)</option>
+                                                <option value="male">Groom (Male)</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 mb-1">City</label>
+                                            <select id="hero-city" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-rose-700 outline-none">
+                                                <option value="">All Cities</option>
+                                                <option value="Lahore">Lahore</option>
+                                                <option value="Karachi">Karachi</option>
+                                                <option value="Islamabad">Islamabad</option>
+                                                <option value="Rawalpindi">Rawalpindi</option>
+                                                <option value="Faisalabad">Faisalabad</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 mb-1">Marital Status</label>
+                                            <select class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-rose-700 outline-none">
+                                                <option>Never Married</option>
+                                                <option>Divorced</option>
+                                                <option>Widowed</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-xs font-semibold text-slate-600 mb-1">Education</label>
+                                            <select class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm focus:ring-2 focus:ring-rose-700 outline-none">
+                                                <option>Any Qualification</option>
+                                                <option>MBBS / MD</option>
+                                                <option>Masters / M.Phil</option>
+                                                <option>Engineering / CS</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="w-full py-3.5 bg-rose-800 hover:bg-rose-900 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                                        <i data-lucide="search" class="w-4 h-4"></i> Search Verified Matches
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- How It Works -->
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Strict Verification Workflow</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mt-1">How Professional Rishta Works</h2>
+                        <p class="text-sm text-slate-600 mt-2">Every profile undergoes mandatory bureau screening before becoming visible to eligible opposite-gender members.</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 font-bold flex items-center justify-center mb-4">01</div>
+                            <h3 class="font-bold text-slate-900 mb-1">Register & Get RIA ID</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Sign up with encrypted CNIC verification and receive a permanent unique ID (e.g., RIA-000212).</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 font-bold flex items-center justify-center mb-4">02</div>
+                            <h3 class="font-bold text-slate-900 mb-1">Complete & Submit Profile</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Fill education, family, and partner preferences. Incomplete profiles cannot enter the review queue.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 font-bold flex items-center justify-center mb-4">03</div>
+                            <h3 class="font-bold text-slate-900 mb-1">Admin Bureau Approval</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Our verification officers review credentials and activate your membership after manual bank confirmation.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center mb-4">04</div>
+                            <h3 class="font-bold text-slate-900 mb-1">Consent-Based WhatsApp</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">Contact numbers stay hidden until the recipient accepts your matrimonial request.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UGC Videos Section (Home & About Us) -->
+                <div class="bg-slate-100 py-16 border-y border-slate-200">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div class="flex flex-wrap justify-between items-end mb-8 gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Verified Family Testimonials</span>
+                                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Community & UGC Stories</h2>
+                            </div>
+                            <button onclick="navigatePublic('stories')" class="text-sm font-semibold text-rose-800 hover:underline flex items-center gap-1">
+                                View All Success Stories <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                        <div id="home-ugc-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Rendered dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SEARCH PROFILES VIEW -->
+            <section id="pub-sec-search" class="public-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm mb-8">
+                    <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Verified Matrimonial Directory</h2>
+                            <p class="text-xs text-slate-500">Showing only Admin-Approved, Completed & Active Membership Profiles. Contact numbers remain protected.</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold">
+                            <i data-lucide="lock" class="w-3.5 h-3.5 inline mr-1"></i> Privacy Shield Active
+                        </span>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <select id="filter-gender" onchange="renderPublicProfiles()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            <option value="all">All Genders (Public Preview)</option>
+                            <option value="female">Brides (Female)</option>
+                            <option value="male">Grooms (Male)</option>
+                        </select>
+                        <select id="filter-city" onchange="renderPublicProfiles()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            <option value="all">All Cities</option>
+                            <option value="Lahore">Lahore</option>
+                            <option value="Islamabad">Islamabad</option>
+                            <option value="Karachi">Karachi</option>
+                            <option value="Rawalpindi">Rawalpindi</option>
+                        </select>
+                        <select id="filter-marital" onchange="renderPublicProfiles()" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                            <option value="all">Any Marital Status</option>
+                            <option value="Never Married">Never Married</option>
+                            <option value="Divorced">Divorced</option>
+                        </select>
+                        <input type="text" id="filter-profession" onkeyup="renderPublicProfiles()" placeholder="Profession (e.g. Doctor, Engineer)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                        <button onclick="resetPublicFilters()" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl text-sm">Reset Filters</button>
+                    </div>
+                </div>
+
+                <div id="public-profiles-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Profiles injected by JS -->
+                </div>
+            </section>
+
+            <!-- PACKAGES VIEW -->
+            <section id="pub-sec-packages" class="public-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-rose-800">Transparent Bureau Plans</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mt-1">Membership Packages & Promotions</h2>
+                    <p class="text-sm text-slate-600 mt-2">Select a membership plan and complete payment via official manual bank transfer for admin activation.</p>
+                </div>
+                <div id="public-packages-grid" class="grid md:grid-cols-3 gap-8">
+                    <!-- Packages injected by JS -->
+                </div>
+            </section>
+
+            <!-- BANK ACCOUNT DETAILS VIEW -->
+            <section id="pub-sec-bank" class="public-section hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center">
+                            <i data-lucide="landmark" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-slate-900">Official Bank Account Details</h2>
+                            <p class="text-xs text-slate-500">Transfer your package fee to one of our official bureau accounts below, then upload your receipt inside your Member Dashboard.</p>
+                        </div>
+                    </div>
+                    <div id="public-banks-grid" class="grid md:grid-cols-2 gap-6">
+                        <!-- Bank cards injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABOUT US, SERVICES, STORIES, SUPPORT -->
+            <section id="pub-sec-about" class="public-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">About Professional Rishta</h2>
+                    <p class="text-slate-600 leading-relaxed mb-4">
+                        Professional Rishta is a dedicated Pakistani matrimonial bureau engineered to eliminate fake accounts, unverified middlemen, and privacy leaks. Every applicant undergoes mandatory CNIC encryption & validation, profile completion verification, and manual administrative review prior to entering our matchmaking directory.
+                    </p>
+                    <div class="grid sm:grid-cols-3 gap-4 pt-4">
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-100">
+                            <h4 class="font-bold text-rose-900 text-sm">Encrypted CNIC Vault</h4>
+                            <p class="text-xs text-rose-700 mt-1">CNIC numbers are encrypted at rest and never shown to other members.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-100">
+                            <h4 class="font-bold text-blue-900 text-sm">Opposite-Gender Isolation</h4>
+                            <p class="text-xs text-blue-700 mt-1">Strict server-enforced search boundaries between male and female portals.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-100">
+                            <h4 class="font-bold text-emerald-900 text-sm">Consent-First WhatsApp</h4>
+                            <p class="text-xs text-emerald-700 mt-1">Direct WhatsApp click-to-chat unlocks solely after request acceptance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">Approved Family Testimonials (UGC)</h3>
+                    <div id="about-ugc-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+            </section>
+
+            <section id="pub-sec-services" class="public-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Our Matrimonial Bureau Services</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200"><h3 class="font-bold text-lg mb-2">Verified Self-Service Portal</h3><p class="text-sm text-slate-600">Filter verified profiles by city, education, sect, profession, and monthly income with daily allowance controls.</p></div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200"><h3 class="font-bold text-lg mb-2">Executive Matchmaking Desk</h3><p class="text-sm text-slate-600">Dedicated relationship managers assist families with curated proposals and background coordination.</p></div>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-200"><h3 class="font-bold text-lg mb-2">Overseas Pakistani Wing</h3><p class="text-sm text-slate-600">Specialized verification for UK, USA, UAE, Saudi Arabia, and Canadian diaspora families.</p></div>
+                </div>
+            </section>
+
+            <section id="pub-sec-stories" class="public-section hidden max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Blessed Success Stories</h2>
+                <p class="text-sm text-slate-500 mb-8">Published exclusively with documented couple consent and admin verification.</p>
+                <div id="public-stories-grid" class="grid md:grid-cols-2 gap-6"></div>
+            </section>
+
+            <section id="pub-sec-support" class="public-section hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm">
+                    <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Help & Support Inquiry</h2>
+                    <p class="text-xs text-slate-500 mb-6">Submit your query directly to the Professional Rishta Bureau Support Desk.</p>
+                    <form onsubmit="submitPublicQuery(event)" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" id="q-name" required placeholder="Full Name" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm">
+                            <input type="email" id="q-email" required placeholder="Email Address" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm">
+                        </div>
+                        <input type="text" id="q-subject" required placeholder="Subject (e.g., Payment Verification, CNIC Query)" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm">
+                        <textarea id="q-message" rows="4" required placeholder="Write your message..." class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm"></textarea>
+                        <button type="submit" class="px-6 py-3 bg-rose-800 hover:bg-rose-900 text-white font-bold rounded-xl text-sm">Submit Inquiry</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Public Footer -->
+        <footer class="bg-slate-900 text-slate-300 mt-16 border-t border-slate-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white font-extrabold text-lg mb-3">Professional Rishta</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Secure, dignified, and CNIC-verified matrimonial bureau management system serving respectable families across Pakistan and abroad.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Quick Links</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="navigatePublic('about')" class="hover:text-white">About Us</button></li>
+                        <li><button onclick="navigatePublic('services')" class="hover:text-white">Our Services</button></li>
+                        <li><button onclick="navigatePublic('packages')" class="hover:text-white">Membership Packages</button></li>
+                        <li><button onclick="navigatePublic('bank')" class="hover:text-white">Bank Account Details</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Policies & Trust</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><button onclick="showToast('Privacy Policy: CNIC & WhatsApp numbers are strictly encrypted and consent-gated.', 'info')" class="hover:text-white">Privacy Policy</button></li>
+                        <li><button onclick="showToast('Terms & Conditions: Minimum age 18+. Fake profiles result in permanent suspension.', 'info')" class="hover:text-white">Terms & Conditions</button></li>
+                        <li><button onclick="navigatePublic('support')" class="hover:text-white">Help & Support</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3">Bureau Head Office</h4>
+                    <p class="text-xs text-slate-400">Main Boulevard, Gulberg III, Lahore, Pakistan</p>
+                    <p class="text-xs text-slate-400 mt-1">PTCL: 042-35761290</p>
+                    <p class="text-xs text-emerald-400 mt-1 font-medium">WhatsApp: +92 300 8451290</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
+                © 2026 Professional Rishta Matrimonial Bureau. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 2. SHARED MALE (#2563EB) & FEMALE (#DB2777) MEMBER DASHBOARD PORTAL   -->
+    <!-- ===================================================================== -->
+    <div id="portal-member" class="portal-view hidden min-h-screen">
+        <div class="flex flex-col lg:flex-row min-h-screen">
+            <!-- Shared Gender-Styled Sidebar -->
+            <aside id="member-sidebar" class="w-full lg:w-72 bg-white border-r border-slate-200 p-4 flex flex-col justify-between shrink-0">
+                <div>
+                    <!-- Member Identity Card -->
+                    <div id="member-badge-box" class="p-4 rounded-2xl mb-5 border">
+                        <div class="flex items-center justify-between mb-2">
+                            <span id="member-reg-id" class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white">RIA-000212</span>
+                            <span id="member-gender-label" class="text-xs font-bold uppercase tracking-wider">MALE PORTAL</span>
+                        </div>
+                        <h3 id="member-display-name" class="font-extrabold text-slate-900 text-base">Hamza Tariq</h3>
+                        <p id="member-city-info" class="text-xs text-slate-600">Lahore • Software Architect</p>
+                        <div class="mt-3 pt-2 border-t border-slate-200/70 flex items-center justify-between text-[11px]">
+                            <span class="text-slate-500">CNIC (Locked):</span>
+                            <span class="font-mono font-semibold text-slate-700">35202-*******-1</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Links -->
+                    <nav class="space-y-1 text-sm font-medium">
+                        <button onclick="switchMemberTab('overview')" class="mem-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl transition text-left" data-tab="overview">
+                            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Overview
+                        </button>
+                        <button onclick="switchMemberTab('search')" class="mem-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl transition text-left" data-tab="search">
+                            <i data-lucide="search" class="w-4 h-4"></i> Search Matches
+                        </button>
+                        <button onclick="switchMemberTab('wishlist')" class="mem-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition text-left" data-tab="wishlist">
+                            <span class="flex items-center gap-2.5"><i data-lucide="heart" class="w-4 h-4"></i> Wishlist</span>
+                            <span id="badge-wishlist-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700 font-bold">1</span>
+                        </button>
+                        <button onclick="switchMemberTab('requests')" class="mem-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl transition text-left" data-tab="requests">
+                            <span class="flex items-center gap-2.5"><i data-lucide="send" class="w-4 h-4"></i> Matrimonial Requests</span>
+                            <span id="badge-req-count" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-bold">3</span>
+                        </button>
+                        <button onclick="switchMemberTab('profile')" class="mem-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl transition text-left" data-tab="profile">
+                            <i data-lucide="user-check" class="w-4 h-4"></i> My Profile & Approval
+                        </button>
+                        <button onclick="switchMemberTab('membership')" class="mem-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl transition text-left" data-tab="membership">
+                            <i data-lucide="crown" class="w-4 h-4"></i> Membership & Payments
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Package Expiry Simulation Toggle -->
+                <div class="mt-6 p-3.5 rounded-2xl bg-slate-100 border border-slate-200 text-xs space-y-2">
+                    <div class="flex items-center justify-between font-bold text-slate-700">
+                        <span>Package Status:</span>
+                        <span id="sim-pkg-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">ACTIVE</span>
+                    </div>
+                    <button onclick="togglePackageExpirySimulation()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold transition">
+                        Simulate Package Expiry
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Member Main Content -->
+            <main id="member-main-area" class="flex-1 p-4 sm:p-8">
+                <!-- Expired Banner (Hidden when active) -->
+                <div id="member-expired-banner" class="hidden mb-6 p-4 rounded-2xl bg-red-600 text-white shadow-lg flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <i data-lucide="alert-triangle" class="w-6 h-6 shrink-0"></i>
+                        <div>
+                            <h4 class="font-bold text-sm">Membership Package Expired!</h4>
+                            <p class="text-xs text-red-100">Your profile is automatically hidden from search results and new requests are blocked. Existing accepted WhatsApp contacts remain accessible.</p>
+                        </div>
+                    </div>
+                    <button onclick="switchMemberTab('membership')" class="px-4 py-2 bg-white text-red-700 font-bold rounded-xl text-xs">Renew Membership</button>
+                </div>
+
+                <!-- TAB: OVERVIEW -->
+                <div id="mem-tab-overview" class="mem-tab-panel space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <h1 class="text-2xl font-extrabold text-slate-900">Member Dashboard Overview</h1>
+                            <p class="text-xs text-slate-500">Welcome back to Professional Rishta. Manage your proposals and package limits.</p>
+                        </div>
+                        <span id="mem-approval-pill" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 inline mr-1"></i> Profile Approved & Visible
+                        </span>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-semibold text-slate-500">Profile Completion</p>
+                            <p class="text-2xl font-extrabold text-slate-900 mt-1">100%</p>
+                            <div class="w-full bg-slate-100 h-2 rounded-full mt-2"><div id="mem-progress-bar" class="h-2 rounded-full w-full bg-blue-600"></div></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-semibold text-slate-500">Daily Requests Remaining</p>
+                            <p id="mem-daily-req-stat" class="text-2xl font-extrabold text-slate-900 mt-1">4 / 5</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Resets daily at midnight</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-semibold text-slate-500">Accepted Proposals</p>
+                            <p id="mem-accepted-stat" class="text-2xl font-extrabold text-emerald-600 mt-1">1</p>
+                            <p class="text-[11px] text-emerald-600 mt-1">WhatsApp unlocked</p>
+                        </div>
+                        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                            <p class="text-xs font-semibold text-slate-500">Saved in Wishlist</p>
+                            <p id="mem-wishlist-stat" class="text-2xl font-extrabold text-slate-900 mt-1">1</p>
+                            <p class="text-[11px] text-slate-400 mt-1">Shortlisted profiles</p>
+                        </div>
+                    </div>
+
+                    <!-- Accepted Requests with Immediate WhatsApp Disclosure -->
+                    <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-1 flex items-center gap-2">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i> Accepted Proposals — Authorized WhatsApp Contact Disclosure
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Contact numbers are strictly disclosed only after mutual request acceptance and logged for privacy compliance.</p>
+                        <div id="overview-accepted-list" class="space-y-3"></div>
+                    </div>
+                </div>
+
+                <!-- TAB: OPPOSITE-GENDER SEARCH -->
+                <div id="mem-tab-search" class="mem-tab-panel hidden space-y-6">
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                        <h2 id="mem-search-heading" class="text-xl font-extrabold text-slate-900">Eligible Female Matches</h2>
+                        <p class="text-xs text-slate-500 mt-1">Enforcing all 7 visibility rules: Opposite gender, Admin Approved, Completed, Active Account & Unexpired Membership.</p>
+                    </div>
+                    <div id="member-matches-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- TAB: WISHLIST -->
+                <div id="mem-tab-wishlist" class="mem-tab-panel hidden space-y-6">
+                    <h2 class="text-xl font-extrabold text-slate-900">My Saved Wishlist</h2>
+                    <div id="member-wishlist-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- TAB: REQUESTS (SENT, RECEIVED, ACCEPTED, REJECTED) -->
+                <div id="mem-tab-requests" class="mem-tab-panel hidden space-y-6">
+                    <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                        <button onclick="filterMemberRequests('received')" class="req-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-white">Received Requests</button>
+                        <button onclick="filterMemberRequests('sent')" class="req-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Sent Requests</button>
+                        <button onclick="filterMemberRequests('accepted')" class="req-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Accepted (WhatsApp)</button>
+                        <button onclick="filterMemberRequests('rejected')" class="req-sub-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200">Rejected</button>
+                    </div>
+                    <div id="member-requests-list" class="space-y-4"></div>
+                </div>
+
+                <!-- TAB: MY PROFILE & CNIC LOCK -->
+                <div id="mem-tab-profile" class="mem-tab-panel hidden max-w-4xl space-y-6">
+                    <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
+                        <div class="flex flex-wrap justify-between items-center gap-4 pb-4 mb-6 border-b border-slate-100">
+                            <div>
+                                <h2 class="text-xl font-extrabold text-slate-900">My Matrimonial Profile</h2>
+                                <p class="text-xs text-slate-500">Status: <strong class="text-emerald-700">Approved by Admin</strong></p>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+                                <i data-lucide="shield-alert" class="w-3.5 h-3.5 inline mr-1"></i> CNIC Editing Locked (Admin Only)
+                            </span>
+                        </div>
+                        <form onsubmit="event.preventDefault(); showToast('Profile updated and queued for verification if critical fields changed.', 'success');" class="grid sm:grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Registration Number (Immutable)</label>
+                                <input type="text" id="prof-reg-no" disabled value="RIA-000212" class="w-full rounded-xl bg-slate-100 border border-slate-200 px-3.5 py-2.5 text-slate-500 font-mono">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">CNIC Number (Encrypted & Locked)</label>
+                                <input type="text" disabled value="35202-*******-1 (Contact Admin to Correct)" class="w-full rounded-xl bg-slate-100 border border-slate-200 px-3.5 py-2.5 text-slate-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Education Level</label>
+                                <input type="text" value="MS Computer Science (LUMS)" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Profession</label>
+                                <input type="text" value="Principal Software Architect" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Partner Expectations</label>
+                                <textarea rows="3" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5">Seeking an educated, family-oriented life partner from a respectable background.</textarea>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <button type="submit" id="mem-save-profile-btn" class="px-6 py-2.5 rounded-xl text-white font-bold bg-blue-600">Save Profile Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- TAB: MEMBERSHIP & MANUAL PAYMENT UPLOAD -->
+                <div id="mem-tab-membership" class="mem-tab-panel hidden space-y-6">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <!-- Submit Manual Bank Transfer Proof -->
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-1">Submit Manual Bank Transfer Proof</h3>
+                            <p class="text-xs text-slate-500 mb-4">Membership activates only after authorized Admin verification of your bank receipt.</p>
+                            <form onsubmit="submitManualPayment(event)" class="space-y-4 text-sm">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Select Package</label>
+                                    <select id="pay-pkg-select" class="w-full rounded-xl border border-slate-300 px-3 py-2.5">
+                                        <option value="Gold Rishta Plan (PKR 5,000)">Gold Rishta Plan — PKR 5,000 (90 Days)</option>
+                                        <option value="Platinum Executive Plan (PKR 12,000)">Platinum Executive Plan — PKR 12,000 (180 Days)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Bank Account Transferred To</label>
+                                    <select id="pay-bank-select" class="w-full rounded-xl border border-slate-300 px-3 py-2.5">
+                                        <option>Meezan Bank — Professional Rishta Bureau (0214-0105892311)</option>
+                                        <option>HBL — Professional Rishta Official (1489-79014522-03)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-600 mb-1">Transaction Reference / TID</label>
+                                    <input type="text" id="pay-tid" required placeholder="e.g., TID-99482104" class="w-full rounded-xl border border-slate-300 px-3 py-2.5">
+                                </div>
+                                <button type="submit" id="mem-submit-pay-btn" class="w-full py-3 rounded-xl text-white font-bold bg-blue-600">Submit Payment for Verification</button>
+                            </form>
+                        </div>
+
+                        <!-- Payment History -->
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-4">My Payment & Verification History</h3>
+                            <div id="member-payments-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 3. ADMIN BUREAU MANAGEMENT PANEL                                      -->
+    <!-- ===================================================================== -->
+    <div id="portal-admin" class="portal-view hidden min-h-screen bg-slate-100">
+        <div class="flex flex-col lg:flex-row min-h-screen">
+            <!-- Admin Sidebar -->
+            <aside class="w-full lg:w-72 bg-slate-900 text-slate-300 p-4 flex flex-col justify-between shrink-0">
+                <div>
+                    <div class="flex items-center gap-3 px-2 py-3 mb-5 border-b border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center">PR</div>
+                        <div>
+                            <h3 class="font-bold text-white text-sm">Bureau Admin Panel</h3>
+                            <span class="text-[11px] text-amber-400">Super Administrator</span>
+                        </div>
+                    </div>
+                    <nav class="space-y-1 text-sm font-medium">
+                        <button onclick="switchAdminTab('dashboard')" class="adm-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-left" data-tab="dashboard">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Bureau KPIs & Analytics
+                        </button>
+                        <button onclick="switchAdminTab('profiles')" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-left" data-tab="profiles">
+                            <span class="flex items-center gap-2.5"><i data-lucide="user-check" class="w-4 h-4"></i> Profile Approvals</span>
+                            <span id="adm-pending-prof-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-500/20 text-amber-300">2</span>
+                        </button>
+                        <button onclick="switchAdminTab('payments')" class="adm-nav-btn w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-left" data-tab="payments">
+                            <span class="flex items-center gap-2.5"><i data-lucide="credit-card" class="w-4 h-4"></i> Manual Payments</span>
+                            <span id="adm-pending-pay-badge" class="px-2 py-0.5 text-xs rounded-full bg-rose-500/20 text-rose-300">1</span>
+                        </button>
+                        <button onclick="switchAdminTab('users')" class="adm-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-left" data-tab="users">
+                            <i data-lucide="shield" class="w-4 h-4"></i> Users & CNIC Vault
+                        </button>
+                        <button onclick="switchAdminTab('cms')" class="adm-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-left" data-tab="cms">
+                            <i data-lucide="sliders" class="w-4 h-4"></i> Packages, UGC & Settings
+                        </button>
+                        <button onclick="switchAdminTab('logs')" class="adm-nav-btn w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl hover:bg-slate-800 text-left" data-tab="logs">
+                            <i data-lucide="file-clock" class="w-4 h-4"></i> Audit & Activity Logs
+                        </button>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- Admin Workspace -->
+            <main class="flex-1 p-4 sm:p-8 space-y-6">
+                <!-- ADMIN DASHBOARD KPIs -->
+                <div id="adm-tab-dashboard" class="adm-tab-panel space-y-6">
+                    <div class="flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <h1 class="text-2xl font-extrabold text-slate-900">Bureau Operations Overview</h1>
+                            <p class="text-xs text-slate-500">Real-time matrimonial verification, payment approvals, and member distribution.</p>
+                        </div>
+                    </div>
+
+                    <!-- KPI Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] font-semibold text-slate-500">Total Members</p><p class="text-xl font-extrabold text-slate-900 mt-1">14,820</p></div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] font-semibold text-blue-600">Male Members</p><p class="text-xl font-extrabold text-blue-700 mt-1">7,640</p></div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] font-semibold text-pink-600">Female Members</p><p class="text-xl font-extrabold text-pink-700 mt-1">7,180</p></div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] font-semibold text-amber-600">Pending Profiles</p><p id="kpi-pending-profiles" class="text-xl font-extrabold text-amber-700 mt-1">2</p></div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] font-semibold text-rose-600">Pending Payments</p><p id="kpi-pending-payments" class="text-xl font-extrabold text-rose-700 mt-1">1</p></div>
+                        <div class="bg-white p-4 rounded-2xl border border-slate-200"><p class="text-[11px] font-semibold text-emerald-600">Accepted Rishtas</p><p class="text-xl font-extrabold text-emerald-700 mt-1">3,420</p></div>
+                    </div>
+
+                    <!-- Chart.js Analytics -->
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm mb-4">Monthly Registrations & Approved Matches</h3>
+                            <div class="h-64"><canvas id="adminGrowthChart"></canvas></div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-sm mb-4">Membership Package Distribution</h3>
+                            <div class="h-64"><canvas id="adminPackageChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN PROFILE APPROVAL QUEUE -->
+                <div id="adm-tab-profiles" class="adm-tab-panel hidden space-y-4">
+                    <h2 class="text-xl font-extrabold text-slate-900">Profile Approval Queue</h2>
+                    <p class="text-xs text-slate-500">Profiles remain completely invisible in search until approved by an authorized bureau officer.</p>
+                    <div id="admin-profile-queue" class="space-y-4"></div>
+                </div>
+
+                <!-- ADMIN MANUAL PAYMENT VERIFICATION -->
+                <div id="adm-tab-payments" class="adm-tab-panel hidden space-y-4">
+                    <h2 class="text-xl font-extrabold text-slate-900">Manual Bank Transfer Verification</h2>
+                    <p class="text-xs text-slate-500">Approving a payment automatically activates the member's package and restores search visibility.</p>
+                    <div id="admin-payments-queue" class="space-y-4"></div>
+                </div>
+
+                <!-- ADMIN USERS & CNIC CORRECTION VAULT -->
+                <div id="adm-tab-users" class="adm-tab-panel hidden space-y-4">
+                    <div class="flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-slate-900">Member Directory & Authorized CNIC Correction</h2>
+                            <p class="text-xs text-slate-500">CNICs are masked in standard listings. Every correction requires a documented reason and creates an immutable audit record.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-3xl border border-slate-200 overflow-x-auto shadow-sm">
+                        <table class="w-full text-left text-sm">
+                            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                                <tr>
+                                    <th class="px-5 py-3.5">RIA ID</th>
+                                    <th class="px-5 py-3.5">Member</th>
+                                    <th class="px-5 py-3.5">Gender / City</th>
+                                    <th class="px-5 py-3.5">Masked CNIC</th>
+                                    <th class="px-5 py-3.5">Status</th>
+                                    <th class="px-5 py-3.5 text-right">Authorized Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ADMIN CMS & SETTINGS -->
+                <div id="adm-tab-cms" class="adm-tab-panel hidden space-y-6">
+                    <div class="grid lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="font-bold text-slate-900">Website Contact & Channel Settings</h3>
+                            <div class="space-y-3 text-sm">
+                                <div><label class="text-xs font-semibold text-slate-600">Official WhatsApp Number</label><input type="text" value="+92 300 8451290" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                                <div><label class="text-xs font-semibold text-slate-600">Bureau PTCL Number</label><input type="text" value="042-35761290" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                                <div><label class="text-xs font-semibold text-slate-600">WhatsApp Channel URL</label><input type="text" value="https://whatsapp.com/channel/professional-rishta" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                                <button onclick="showToast('Website settings updated across public portal.', 'success')" class="px-5 py-2.5 bg-slate-900 text-white font-bold rounded-xl text-xs">Save Settings</button>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                            <h3 class="font-bold text-slate-900">Add Approved UGC Video</h3>
+                            <form onsubmit="addUgcVideo(event)" class="space-y-3 text-sm">
+                                <input type="text" id="ugc-title" required placeholder="Video Testimonial Title" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                                <select id="ugc-location" class="w-full rounded-xl border border-slate-300 px-3 py-2">
+                                    <option value="both">Display on Home & About Us</option>
+                                    <option value="home">Home Page Only</option>
+                                    <option value="about">About Us Only</option>
+                                </select>
+                                <button type="submit" class="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs">Publish UGC Video</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN AUDIT LOGS -->
+                <div id="adm-tab-logs" class="adm-tab-panel hidden space-y-4">
+                    <h2 class="text-xl font-extrabold text-slate-900">Immutable Security & CNIC Audit Trail</h2>
+                    <div id="admin-audit-logs-list" class="space-y-3"></div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS (REGISTRATION, LOGIN, AUTHORIZED CNIC CORRECTION)              -->
+    <!-- ===================================================================== -->
+    <!-- Registration Modal -->
+    <div id="registerModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-extrabold text-slate-900">Member Registration</h3>
+                <button onclick="closeModal('registerModal')" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleNewRegistration(event)" class="space-y-3.5 text-sm">
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div><label class="text-xs font-semibold text-slate-600">Full Name *</label><input type="text" id="reg-name" required placeholder="e.g. Ayesha Siddiqui" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                    <div><label class="text-xs font-semibold text-slate-600">Gender *</label><select id="reg-gender" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"><option value="female">Female</option><option value="male">Male</option></select></div>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div><label class="text-xs font-semibold text-slate-600">Date of Birth (18+ Only) *</label><input type="date" id="reg-dob" required value="1997-05-14" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                    <div><label class="text-xs font-semibold text-slate-600">City *</label><input type="text" id="reg-city" required value="Lahore" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                </div>
+                <div>
+                    <label class="text-xs font-semibold text-slate-600">CNIC (Format: 35202-1234567-1) *</label>
+                    <input type="text" id="reg-cnic" required pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" placeholder="35202-1234567-1" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1 font-mono">
+                    <span class="text-[11px] text-amber-700">Encrypted at rest. Cannot be edited after registration without Admin review.</span>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-3">
+                    <div><label class="text-xs font-semibold text-slate-600">Email *</label><input type="email" id="reg-email" required placeholder="member@example.com" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                    <div><label class="text-xs font-semibold text-slate-600">WhatsApp Number *</label><input type="text" id="reg-phone" required placeholder="923001234567" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></div>
+                </div>
+                <label class="flex items-start gap-2 text-xs text-slate-600 pt-1">
+                    <input type="checkbox" required class="mt-0.5 rounded text-rose-800">
+                    <span>I accept the Terms & Conditions and Privacy Policy of Professional Rishta.</span>
+                </label>
+                <button type="submit" class="w-full py-3 bg-rose-800 hover:bg-rose-900 text-white font-bold rounded-xl shadow-md">Generate RIA ID & Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-extrabold text-slate-900">Portal Quick Login</h3>
+                <button onclick="closeModal('loginModal')" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs text-slate-500 mb-5">Select a role below to launch its authenticated session immediately:</p>
+            <div class="space-y-3">
+                <button onclick="closeModal('loginModal'); switchPortal('male');" class="w-full p-3.5 rounded-2xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-left flex items-center justify-between">
+                    <div><p class="font-bold text-blue-900 text-sm">Male Member (RIA-000212)</p><p class="text-xs text-blue-700">Hamza Tariq • Blue Theme Dashboard</p></div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-blue-700"></i>
+                </button>
+                <button onclick="closeModal('loginModal'); switchPortal('female');" class="w-full p-3.5 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 text-left flex items-center justify-between">
+                    <div><p class="font-bold text-pink-900 text-sm">Female Member (RIA-000215)</p><p class="text-xs text-pink-700">Dr. Zainab Fatima • Pink Theme Dashboard</p></div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-pink-700"></i>
+                </button>
+                <button onclick="closeModal('loginModal'); switchPortal('admin');" class="w-full p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left flex items-center justify-between">
+                    <div><p class="font-bold text-amber-900 text-sm">Bureau Super Admin</p><p class="text-xs text-amber-700">Approvals, Payments & CNIC Audit Vault</p></div>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-amber-700"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin CNIC Correction Modal -->
+    <div id="cnicModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-lg font-extrabold text-slate-900">Authorized CNIC Correction</h3>
+                <button onclick="closeModal('cnicModal')" class="p-1.5 rounded-lg hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-200 mb-4">
+                Security Rule: This action re-encrypts the member's CNIC and permanently logs your Admin ID, IP, timestamp, and reason.
+            </p>
+            <form onsubmit="submitCnicCorrection(event)" class="space-y-3 text-sm">
+                <input type="hidden" id="edit-cnic-user-id">
+                <div><label class="text-xs font-semibold text-slate-600">Member</label><input type="text" id="edit-cnic-member-name" disabled class="w-full rounded-xl bg-slate-100 border border-slate-200 px-3 py-2 mt-1"></div>
+                <div><label class="text-xs font-semibold text-slate-600">New Valid CNIC (XXXXX-XXXXXXX-X)</label><input type="text" id="edit-cnic-new-val" required pattern="[0-9]{5}-[0-9]{7}-[0-9]{1}" placeholder="35202-9876543-1" class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1 font-mono"></div>
+                <div><label class="text-xs font-semibold text-slate-600">Mandatory Audit Reason</label><textarea id="edit-cnic-reason" required rows="3" placeholder="e.g., Verified original NADRA smart card during bureau visit." class="w-full rounded-xl border border-slate-300 px-3 py-2 mt-1"></textarea></div>
+                <button type="submit" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl">Update & Record Audit Trail</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT STATE, BUSINESS RULES & INTERACTIVITY ENGINE               -->
+    <!-- ===================================================================== -->
+    <script>
+        // ==================== CENTRALIZED APPLICATION STATE ====================
+        const appState = {
+            currentPortal: 'public',
+            activeMemberGender: 'male',
+            isMembershipExpired: false,
+            dailyRequestsUsed: 1,
+            dailyRequestLimit: 5,
+            nextSequence: 219,
+
+            // Approved Profiles Dataset
+            profiles: [
+                { id: 1, regNo: 'RIA-000215', name: 'Dr. Zainab Fatima', gender: 'female', age: 27, city: 'Lahore', marital: 'Never Married', education: 'MBBS, FCPS-I', profession: 'Medical Officer', income: 'PKR 180,000', height: "5'4\"", sect: 'Sunni', whatsapp: '923004112233', approved: true, activePkg: true },
+                { id: 2, regNo: 'RIA-000216', name: 'Ayesha Noor', gender: 'female', age: 25, city: 'Islamabad', marital: 'Never Married', education: 'MS Data Science', profession: 'AI Researcher', income: 'PKR 220,000', height: "5'5\"", sect: 'Sunni', whatsapp: '923215556677', approved: true, activePkg: true },
+                { id: 3, regNo: 'RIA-000217', name: 'Mahnoor Tariq', gender: 'female', age: 29, city: 'Karachi', marital: 'Divorced', education: 'MBA (IBA)', profession: 'Brand Manager', income: 'PKR 250,000', height: "5'3\"", sect: 'Sunni', whatsapp: '923339988776', approved: true, activePkg: true },
+                { id: 4, regNo: 'RIA-000212', name: 'Hamza Tariq', gender: 'male', age: 29, city: 'Lahore', marital: 'Never Married', education: 'MS Computer Science', profession: 'Software Architect', income: 'PKR 450,000', height: "5'11\"", sect: 'Sunni', whatsapp: '923008451290', approved: true, activePkg: true },
+                { id: 5, regNo: 'RIA-000213', name: 'Capt. Usman Khalid', gender: 'male', age: 31, city: 'Rawalpindi', marital: 'Never Married', education: 'BSc Engineering', profession: 'Commissioned Officer', income: 'PKR 320,000', height: "6'0\"", sect: 'Sunni', whatsapp: '923127778899', approved: true, activePkg: true },
+                { id: 6, regNo: 'RIA-000214', name: 'Dr. Bilal Ahmed', gender: 'male', age: 30, city: 'Islamabad', marital: 'Never Married', education: 'BDS, MDS', profession: 'Dental Surgeon', income: 'PKR 380,000', height: "5'10\"", sect: 'Sunni', whatsapp: '923451122334', approved: true, activePkg: true }
+            ],
+
+            wishlistIds: [1],
+
+            requests: [
+                { id: 101, counterpartReg: 'RIA-000215', counterpartName: 'Dr. Zainab Fatima', counterpartCity: 'Lahore', counterpartProfession: 'Medical Officer', direction: 'accepted', status: 'accepted', whatsapp: '923004112233', date: '2026-11-22' },
+                { id: 102, counterpartReg: 'RIA-000216', counterpartName: 'Ayesha Noor', counterpartCity: 'Islamabad', counterpartProfession: 'AI Researcher', direction: 'received', status: 'pending', whatsapp: '923215556677', date: '2026-11-24' },
+                { id: 103, counterpartReg: 'RIA-000217', counterpartName: 'Mahnoor Tariq', counterpartCity: 'Karachi', counterpartProfession: 'Brand Manager', direction: 'sent', status: 'pending', whatsapp: '923339988776', date: '2026-11-25' }
+            ],
+
+            packages: [
+                { name: 'Silver Starter', price: 'PKR 2,500', duration: '30 Days', dailyViews: 15, dailyReqs: 3, features: ['CNIC Verified Badge', '3 Daily Matrimonial Requests', 'Consent-Based WhatsApp Unlock'] },
+                { name: 'Gold Rishta Plan', price: 'PKR 5,000', duration: '90 Days', dailyViews: 40, dailyReqs: 5, popular: true, features: ['Priority Search Placement', '5 Daily Matrimonial Requests', 'Dedicated Bureau Verification', 'Unlimited Wishlist'] },
+                { name: 'Platinum Executive', price: 'PKR 12,000', duration: '180 Days', dailyViews: 100, dailyReqs: 12, features: ['Relationship Manager Support', '12 Daily Matrimonial Requests', 'Featured Profile Highlight', 'Family Background Coordination'] }
+            ],
+
+            bankAccounts: [
+                { bank: 'Meezan Bank Limited', title: 'Professional Rishta Bureau', account: '0214-0105892311', iban: 'PK34MEZN0002140105892311', branch: 'Gulberg III Main Boulevard, Lahore' },
+                { bank: 'Habib Bank Limited (HBL)', title: 'Professional Rishta Official', account: '1489-79014522-03', iban: 'PK88HABB0014897901452203', branch: 'F-7 Markaz, Islamabad' }
+            ],
+
+            ugcVideos: [
+                { id: 1, title: 'How Our Families Connected Safely via Professional Rishta', couple: 'Tariq & Mehwish Family (Lahore)', location: 'both', duration: '02:15' },
+                { id: 2, title: 'Why CNIC Verification & Privacy Shield Gave Us Peace of Mind', couple: 'Dr. Saad & Family (Islamabad)', location: 'both', duration: '01:48' },
+                { id: 3, title: 'Overseas UK Proposal Completed Through Bureau Verification', couple: 'Kamran Family (Manchester / Karachi)', location: 'home', duration: '03:05' }
+            ],
+
+            successStories: [
+                { couple: 'Hamza & Sara (Lahore)', title: 'Blessed Nikah Within 3 Months of Registration', desc: 'Both families appreciated the strict privacy controls where contact numbers remained hidden until both elders reviewed the verified profiles and accepted the proposal.' },
+                { couple: 'Dr. Omar & Hina (Islamabad)', title: 'Respectful & Transparent Matchmaking Experience', desc: 'Unlike unverified social apps, Professional Rishta ensured every detail from education to family background was vetted by the bureau.' }
+            ],
+
+            // Admin Pending Queues
+            pendingProfiles: [
+                { id: 501, regNo: 'RIA-000218', name: 'Sana Javed', gender: 'Female', age: 26, city: 'Lahore', education: 'M.Phil Chemistry', profession: 'Lecturer', cnicMasked: '35201-*******-8', completion: 100 },
+                { id: 502, regNo: 'RIA-000219', name: 'Omer Farooq', gender: 'Male', age: 30, city: 'Faisalabad', education: 'CA Finalist', profession: 'Senior Auditor', cnicMasked: '33100-*******-3', completion: 100 }
+            ],
+
+            payments: [
+                { id: 'INV-9041', regNo: 'RIA-000212', member: 'Hamza Tariq', pkg: 'Gold Rishta Plan (PKR 5,000)', bank: 'Meezan Bank', tid: 'TID-8829104', status: 'approved', date: '2026-10-15' },
+                { id: 'INV-9042', regNo: 'RIA-000218', member: 'Sana Javed', pkg: 'Gold Rishta Plan (PKR 5,000)', bank: 'HBL', tid: 'TID-9941208', status: 'pending', date: '2026-11-25' }
+            ],
+
+            adminUsers: [
+                { id: 1, regNo: 'RIA-000212', name: 'Hamza Tariq', gender: 'Male', city: 'Lahore', cnicMasked: '35202-*******-1', status: 'Active' },
+                { id: 2, regNo: 'RIA-000215', name: 'Dr. Zainab Fatima', gender: 'Female', city: 'Lahore', cnicMasked: '35202-*******-4', status: 'Active' },
+                { id: 3, regNo: 'RIA-000218', name: 'Sana Javed', gender: 'Female', city: 'Lahore', cnicMasked: '35201-*******-8', status: 'Pending Approval' }
+            ],
+
+            auditLogs: [
+                { time: '2026-11-25 14:12 PKT', admin: 'Super Admin (ADM-01)', action: 'PROFILE_APPROVED', detail: 'Approved RIA-000215 (Dr. Zainab Fatima) for public directory visibility.' },
+                { time: '2026-11-24 11:05 PKT', admin: 'Super Admin (ADM-01)', action: 'CNIC_CORRECTION', detail: 'Updated CNIC for RIA-000212. Reason: Verified NADRA smart card renewal.' }
+            ]
+        };
+
+        // ==================== PORTAL & NAVIGATION SWITCHERS ====================
+        function switchPortal(portal) {
+            document.querySelectorAll('.portal-view').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.portal-btn').forEach(btn => {
+                btn.classList.remove('bg-rose-700', 'bg-blue-600', 'bg-pink-600', 'bg-amber-600', 'text-white');
+                btn.classList.add('bg-slate-800', 'text-slate-200');
+            });
+
+            if (portal === 'public') {
+                document.getElementById('portal-public').classList.remove('hidden');
+                document.getElementById('btn-portal-public').classList.replace('bg-slate-800', 'bg-rose-700');
+            } else if (portal === 'male' || portal === 'female') {
+                appState.activeMemberGender = portal;
+                applyMemberGenderTheme(portal);
+                document.getElementById('portal-member').classList.remove('hidden');
+                const activeBtn = document.getElementById(`btn-portal-${portal}`);
+                activeBtn.classList.replace('bg-slate-800', portal === 'male' ? 'bg-blue-600' : 'bg-pink-600');
+                renderMemberDashboard();
+            } else if (portal === 'admin') {
+                document.getElementById('portal-admin').classList.remove('hidden');
+                document.getElementById('btn-portal-admin').classList.replace('bg-slate-800', 'bg-amber-600');
+                renderAdminPanel();
+            }
+            lucide.createIcons();
+        }
+
+        function navigatePublic(section) {
+            document.querySelectorAll('.public-section').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(`pub-sec-${section}`);
+            if (target) target.classList.remove('hidden');
+            document.getElementById('mobile-menu').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ==================== GENDER-CONDITIONAL DASHBOARD STYLING ====================
+        function applyMemberGenderTheme(gender) {
+            const isMale = gender === 'male';
+            const mainArea = document.getElementById('member-main-area');
+            const badgeBox = document.getElementById('member-badge-box');
+            const regBadge = document.getElementById('member-reg-id');
+            const genderLabel = document.getElementById('member-gender-label');
+            const dispName = document.getElementById('member-display-name');
+            const cityInfo = document.getElementById('member-city-info');
+            const progressBar = document.getElementById('mem-progress-bar');
+            const saveBtn = document.getElementById('mem-save-profile-btn');
+            const payBtn = document.getElementById('mem-submit-pay-btn');
+
+            // Exact Spec Colors: Male (#2563EB / #EFF6FF), Female (#DB2777 / #FDF2F8)
+            mainArea.style.backgroundColor = isMale ? '#EFF6FF' : '#FDF2F8';
+            badgeBox.style.backgroundColor = isMale ? '#EFF6FF' : '#FDF2F8';
+            badgeBox.style.borderColor = isMale ? '#BFDBFE' : '#FBCFE8';
+            regBadge.style.backgroundColor = isMale ? '#2563EB' : '#DB2777';
+            genderLabel.style.color = isMale ? '#2563EB' : '#DB2777';
+            genderLabel.textContent = isMale ? 'MALE PORTAL' : 'FEMALE PORTAL';
+            progressBar.style.backgroundColor = isMale ? '#2563EB' : '#DB2777';
+            saveBtn.style.backgroundColor = isMale ? '#2563EB' : '#DB2777';
+            payBtn.style.backgroundColor = isMale ? '#2563EB' : '#DB2777';
+
+            if (isMale) {
+                regBadge.textContent = 'RIA-000212';
+                dispName.textContent = 'Hamza Tariq';
+                cityInfo.textContent = 'Lahore • Software Architect';
+                document.getElementById('prof-reg-no').value = 'RIA-000212';
+                document.getElementById('mem-search-heading').textContent = 'Eligible Female Matches (Opposite-Gender Rule Enforced)';
+            } else {
+                regBadge.textContent = 'RIA-000215';
+                dispName.textContent = 'Dr. Zainab Fatima';
+                cityInfo.textContent = 'Lahore • Medical Officer';
+                document.getElementById('prof-reg-no').value = 'RIA-000215';
+                document.getElementById('mem-search-heading').textContent = 'Eligible Male Matches (Opposite-Gender Rule Enforced)';
+            }
+
+            switchMemberTab('overview');
+        }
+
+        function switchMemberTab(tabName) {
+            const isMale = appState.activeMemberGender === 'male';
+            const primaryHex = isMale ? '#2563EB' : '#DB2777';
+
+            document.querySelectorAll('.mem-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`mem-tab-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.mem-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.style.backgroundColor = primaryHex;
+                    btn.style.color = '#FFFFFF';
+                } else {
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.color = '#334155';
+                }
+            });
+        }
+
+        // ==================== RENDER PUBLIC SECTIONS ====================
+        function renderPublicAll() {
+            // UGC Videos
+            const renderUgcCard = v => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm group">
+                    <div class="relative h-44 bg-gradient-to-br from-rose-900 to-slate-900 flex items-center justify-center">
+                        <button onclick="showToast('Playing Verified Family Testimonial: ${v.title}', 'info')" class="w-14 h-14 rounded-full bg-white/95 text-rose-800 flex items-center justify-center shadow-xl group-hover:scale-110 transition">
+                            <i data-lucide="play" class="w-6 h-6 fill-current ml-0.5"></i>
+                        </button>
+                        <span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-black/70 text-white text-[11px] font-mono">${v.duration}</span>
+                        <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-emerald-500/90 text-white text-[10px] font-bold">Admin Approved</span>
+                    </div>
+                    <div class="p-4">
+                        <h4 class="font-bold text-slate-900 text-sm">${v.title}</h4>
+                        <p class="text-xs text-slate-500 mt-1">${v.couple}</p>
+                    </div>
+                </div>`;
+
+            document.getElementById('home-ugc-grid').innerHTML = appState.ugcVideos.filter(v => v.location === 'home' || v.location === 'both').map(renderUgcCard).join('');
+            document.getElementById('about-ugc-grid').innerHTML = appState.ugcVideos.filter(v => v.location === 'about' || v.location === 'both').map(renderUgcCard).join('');
+
+            // Packages
+            document.getElementById('public-packages-grid').innerHTML = appState.packages.map(pkg => `
+                <div class="bg-white rounded-3xl p-7 border ${pkg.popular ? 'border-rose-700 ring-2 ring-rose-700/20 shadow-xl' : 'border-slate-200 shadow-sm'} flex flex-col justify-between">
+                    <div>
+                        ${pkg.popular ? '<span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-[11px] font-bold mb-3">MOST POPULAR</span>' : ''}
+                        <h3 class="text-xl font-extrabold text-slate-900">${pkg.name}</h3>
+                        <p class="text-3xl font-extrabold text-rose-800 mt-2">${pkg.price} <span class="text-xs font-normal text-slate-500">/ ${pkg.duration}</span></p>
+                        <ul class="mt-5 space-y-2.5 text-xs text-slate-600">
+                            ${pkg.features.map(f => `<li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> ${f}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <button onclick="openModal('loginModal')" class="mt-6 w-full py-3 rounded-xl font-bold text-sm ${pkg.popular ? 'bg-rose-800 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}">Select & Pay via Bank</button>
+                </div>
+            `).join('');
+
+            // Bank Accounts
+            document.getElementById('public-banks-grid').innerHTML = appState.bankAccounts.map(b => `
+                <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-extrabold text-slate-900">${b.bank}</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Active</span>
+                    </div>
+                    <p class="text-xs text-slate-600">Account Title: <strong class="text-slate-900">${b.title}</strong></p>
+                    <p class="text-xs text-slate-600">Account No: <strong class="font-mono text-slate-900">${b.account}</strong></p>
+                    <p class="text-xs text-slate-600">IBAN: <strong class="font-mono text-slate-900">${b.iban}</strong></p>
+                    <p class="text-[11px] text-slate-500">Branch: ${b.branch}</p>
+                </div>
+            `).join('');
+
+            // Success Stories
+            document.getElementById('public-stories-grid').innerHTML = appState.successStories.map(s => `
+                <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm">
+                    <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Verified Couple Consent</span>
+                    <h3 class="text-lg font-extrabold text-slate-900 mt-3">${s.title}</h3>
+                    <p class="text-xs font-semibold text-rose-800 mt-0.5">${s.couple}</p>
+                    <p class="text-sm text-slate-600 mt-3 leading-relaxed">${s.desc}</p>
+                </div>
+            `).join('');
+
+            renderPublicProfiles();
+        }
+
+        function renderPublicProfiles() {
+            const g = document.getElementById('filter-gender').value;
+            const c = document.getElementById('filter-city').value;
+            const m = document.getElementById('filter-marital').value;
+            const p = document.getElementById('filter-profession').value.toLowerCase();
+
+            const filtered = appState.profiles.filter(item => {
+                if (!item.approved || !item.activePkg) return false;
+                if (g !== 'all' && item.gender !== g) return false;
+                if (c !== 'all' && item.city !== c) return false;
+                if (m !== 'all' && item.marital !== m) return false;
+                if (p && !item.profession.toLowerCase().includes(p)) return false;
+                return true;
+            });
+
+            document.getElementById('public-profiles-grid').innerHTML = filtered.map(prof => `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm hover:shadow-md transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${prof.gender === 'female' ? 'bg-pink-100 text-pink-800' : 'bg-blue-100 text-blue-800'}">${prof.regNo}</span>
+                            <h3 class="text-lg font-extrabold text-slate-900 mt-1.5">${prof.name}</h3>
+                            <p class="text-xs text-slate-500">${prof.age} yrs • ${prof.height} • ${prof.city}</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[11px] font-bold flex items-center gap-1">
+                            <i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified
+                        </span>
+                    </div>
+                    <div class="space-y-1.5 text-xs text-slate-600 border-y border-slate-100 py-3 my-3">
+                        <p><strong>Education:</strong> ${prof.education}</p>
+                        <p><strong>Profession:</strong> ${prof.profession} (${prof.income})</p>
+                        <p><strong>Marital Status:</strong> ${prof.marital} • ${prof.sect}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-[11px] text-slate-400 flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i> WhatsApp Hidden</span>
+                        <button onclick="openModal('loginModal')" class="px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold">Login to Send Request</button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function resetPublicFilters() {
+            document.getElementById('filter-gender').value = 'all';
+            document.getElementById('filter-city').value = 'all';
+            document.getElementById('filter-marital').value = 'all';
+            document.getElementById('filter-profession').value = '';
+            renderPublicProfiles();
+        }
+
+        // ==================== RENDER MEMBER DASHBOARD ====================
+        function renderMemberDashboard() {
+            const isMale = appState.activeMemberGender === 'male';
+            const targetGender = isMale ? 'female' : 'male';
+            const primaryHex = isMale ? '#2563EB' : '#DB2777';
+
+            // Update Stats
+            document.getElementById('mem-daily-req-stat').textContent = `${Math.max(0, appState.dailyRequestLimit - appState.dailyRequestsUsed)} / ${appState.dailyRequestLimit}`;
+            const acceptedReqs = appState.requests.filter(r => r.status === 'accepted');
+            document.getElementById('mem-accepted-stat').textContent = acceptedReqs.length;
+            document.getElementById('mem-wishlist-stat').textContent = appState.wishlistIds.length;
+            document.getElementById('badge-wishlist-count').textContent = appState.wishlistIds.length;
+
+            // Accepted Requests with Immediate WhatsApp Disclosure
+            document.getElementById('overview-accepted-list').innerHTML = acceptedReqs.map(r => `
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-emerald-800">${r.counterpartReg} • Mutual Request Accepted</span>
+                        <h4 class="font-extrabold text-slate-900 text-base">${r.counterpartName}</h4>
+                        <p class="text-xs text-slate-600">${r.counterpartCity} • ${r.counterpartProfession}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="font-mono text-sm font-bold text-slate-900 bg-white px-3 py-1.5 rounded-xl border border-emerald-200">+${r.whatsapp}</span>
+                        <a href="https://wa.me/${r.whatsapp}" target="_blank" onclick="showToast('Contact access logged in security audit table.', 'info')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            // Opposite-Gender Search Matches
+            const eligibleMatches = appState.profiles.filter(p => p.gender === targetGender && p.approved && p.activePkg);
+            document.getElementById('member-matches-grid').innerHTML = eligibleMatches.map(m => {
+                const isSaved = appState.wishlistIds.includes(m.id);
+                return `
+                <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold text-white" style="background:${primaryHex}">${m.regNo}</span>
+                            <button onclick="toggleWishlist(${m.id})" class="p-2 rounded-xl ${isSaved ? 'bg-rose-100 text-rose-600' : 'bg-slate-100 text-slate-500'} hover:scale-105 transition" title="Save to Wishlist">
+                                <i data-lucide="heart" class="w-4 h-4 ${isSaved ? 'fill-current' : ''}"></i>
+                            </button>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-slate-900">${m.name}</h3>
+                        <p class="text-xs text-slate-500">${m.age} yrs • ${m.height} • ${m.city}</p>
+                        <div class="mt-3 pt-3 border-t border-slate-100 space-y-1 text-xs text-slate-600">
+                            <p><strong>Qualification:</strong> ${m.education}</p>
+                            <p><strong>Profession:</strong> ${m.profession}</p>
+                            <p><strong>Income:</strong> ${m.income}</p>
+                        </div>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-400"><i data-lucide="lock" class="w-3 h-3 inline"></i> Contact Locked</span>
+                        <button onclick="sendMatrimonialRequest(${m.id})" style="background:${primaryHex}" class="px-4 py-2 rounded-xl text-white font-bold text-xs hover:opacity-90">
+                            Send Request
+                        </button>
+                    </div>
+                </div>`;
+            }).join('');
+
+            // Wishlist Grid
+            const savedProfiles = appState.profiles.filter(p => appState.wishlistIds.includes(p.id));
+            document.getElementById('member-wishlist-grid').innerHTML = savedProfiles.length
+                ? savedProfiles.map(m => `
+                    <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs font-bold text-slate-500">${m.regNo}</span>
+                            <button onclick="toggleWishlist(${m.id})" class="text-xs text-rose-600 font-semibold hover:underline">Remove</button>
+                        </div>
+                        <h4 class="font-extrabold text-slate-900">${m.name}</h4>
+                        <p class="text-xs text-slate-500 mb-4">${m.city} • ${m.profession}</p>
+                        <button onclick="sendMatrimonialRequest(${m.id})" style="background:${primaryHex}" class="w-full py-2 rounded-xl text-white font-bold text-xs">Send Matrimonial Request</button>
+                    </div>`).join('')
+                : '<p class="text-sm text-slate-500">No saved profiles in your wishlist yet.</p>';
+
+            filterMemberRequests('received');
+
+            // Member Payment History
+            document.getElementById('member-payments-list').innerHTML = appState.payments.map(pay => `
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex justify-between items-center">
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm">${pay.pkg}</p>
+                        <p class="text-xs text-slate-500">${pay.invoice || pay.id} • TID: ${pay.tid} (${pay.date})</p>
+                    </div>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase ${pay.status === 'approved' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${pay.status}</span>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function toggleWishlist(profileId) {
+            const idx = appState.wishlistIds.indexOf(profileId);
+            if (idx > -1) {
+                appState.wishlistIds.splice(idx, 1);
+                showToast('Removed from Wishlist.', 'info');
+            } else {
+                appState.wishlistIds.push(profileId);
+                showToast('Profile saved to Wishlist.', 'success');
+            }
+            renderMemberDashboard();
+        }
+
+        function sendMatrimonialRequest(profileId) {
+            if (appState.isMembershipExpired) {
+                showToast('Action Blocked: Your membership package has expired. Renew to send requests.', 'error');
+                return;
+            }
+            if (appState.dailyRequestsUsed >= appState.dailyRequestLimit) {
+                showToast('Daily request limit reached for your current package.', 'error');
+                return;
+            }
+            const target = appState.profiles.find(p => p.id === profileId);
+            if (!target) return;
+
+            const duplicate = appState.requests.some(r => r.counterpartReg === target.regNo && ['pending', 'accepted'].includes(r.status));
+            if (duplicate) {
+                showToast('An active or accepted request already exists with this member.', 'error');
+                return;
+            }
+
+            appState.dailyRequestsUsed++;
+            appState.requests.unshift({
+                id: Date.now(),
+                counterpartReg: target.regNo,
+                counterpartName: target.name,
+                counterpartCity: target.city,
+                counterpartProfession: target.profession,
+                direction: 'sent',
+                status: 'pending',
+                whatsapp: target.whatsapp,
+                date: '2026-11-25'
+            });
+            showToast(`Matrimonial request sent to ${target.name} (${target.regNo}). WhatsApp remains hidden until accepted.`, 'success');
+            renderMemberDashboard();
+        }
+
+        function filterMemberRequests(filterType) {
+            const list = appState.requests.filter(r => {
+                if (filterType === 'received') return r.direction === 'received' && r.status === 'pending';
+                if (filterType === 'sent') return r.direction === 'sent' && r.status === 'pending';
+                if (filterType === 'accepted') return r.status === 'accepted';
+                if (filterType === 'rejected') return r.status === 'rejected';
+                return true;
+            });
+
+            document.getElementById('member-requests-list').innerHTML = list.length
+                ? list.map(r => `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="text-xs font-bold text-slate-500">${r.counterpartReg} • ${r.date}</span>
+                            <h4 class="font-extrabold text-slate-900">${r.counterpartName}</h4>
+                            <p class="text-xs text-slate-600">${r.counterpartCity} • ${r.counterpartProfession}</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            ${r.status === 'pending' && r.direction === 'received' ? `
+                                <button onclick="respondToRequest(${r.id}, 'accepted')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Accept & Disclose WhatsApp</button>
+                                <button onclick="respondToRequest(${r.id}, 'rejected')" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs">Reject</button>
+                            ` : ''}
+                            ${r.status === 'accepted' ? `
+                                <a href="https://wa.me/${r.whatsapp}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs flex items-center gap-1.5">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> +${r.whatsapp} (WhatsApp)
+                                </a>
+                            ` : ''}
+                            ${r.status === 'pending' && r.direction === 'sent' ? `<span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Pending Recipient Approval</span>` : ''}
+                            ${r.status === 'rejected' ? `<span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">Rejected (Contact Hidden)</span>` : ''}
+                        </div>
+                    </div>`).join('')
+                : `<div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500">No requests in this category.</div>`;
+            lucide.createIcons();
+        }
+
+        function respondToRequest(reqId, decision) {
+            const req = appState.requests.find(r => r.id === reqId);
+            if (!req) return;
+            req.status = decision;
+            if (decision === 'accepted') {
+                showToast(`Request Accepted! WhatsApp contact (+${req.whatsapp}) immediately unlocked for both parties.`, 'success');
+            } else {
+                showToast('Request Rejected. Contact details remain permanently hidden.', 'info');
+            }
+            renderMemberDashboard();
+        }
+
+        function togglePackageExpirySimulation() {
+            appState.isMembershipExpired = !appState.isMembershipExpired;
+            const badge = document.getElementById('sim-pkg-badge');
+            const banner = document.getElementById('member-expired-banner');
+            const pill = document.getElementById('mem-approval-pill');
+
+            if (appState.isMembershipExpired) {
+                badge.textContent = 'EXPIRED';
+                badge.className = 'px-2 py-0.5 rounded-full bg-red-100 text-red-800';
+                banner.classList.remove('hidden');
+                pill.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200';
+                pill.textContent = 'Hidden from Search (Package Expired)';
+                showToast('Package Expired: Profile hidden from search & new requests blocked.', 'error');
+            } else {
+                badge.textContent = 'ACTIVE';
+                badge.className = 'px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                banner.classList.add('hidden');
+                pill.className = 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                pill.textContent = 'Profile Approved & Visible';
+                showToast('Membership Restored: Profile visibility & request limits active.', 'success');
+            }
+        }
+
+        function submitManualPayment(e) {
+            e.preventDefault();
+            const pkg = document.getElementById('pay-pkg-select').value;
+            const bank = document.getElementById('pay-bank-select').value.split('—')[0].trim();
+            const tid = document.getElementById('pay-tid').value;
+
+            appState.payments.unshift({
+                id: 'INV-' + Math.floor(9043 + Math.random() * 90),
+                regNo: appState.activeMemberGender === 'male' ? 'RIA-000212' : 'RIA-000215',
+                member: appState.activeMemberGender === 'male' ? 'Hamza Tariq' : 'Dr. Zainab Fatima',
+                pkg, bank, tid, status: 'pending', date: '2026-11-25'
+            });
+            document.getElementById('pay-tid').value = '';
+            showToast('Payment proof submitted! Status: Pending Admin Verification (Membership activates upon approval).', 'success');
+            renderMemberDashboard();
+        }
+
+        // ==================== ADMIN PANEL RENDERING & ACTIONS ====================
+        let chartsInitialized = false;
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.adm-tab-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`adm-tab-${tab}`).classList.remove('hidden');
+
+            document.querySelectorAll('.adm-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tab) {
+                    btn.classList.add('bg-amber-500', 'text-slate-950', 'font-bold');
+                    btn.classList.remove('hover:bg-slate-800');
+                } else {
+                    btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-bold');
+                    btn.classList.add('hover:bg-slate-800');
+                }
+            });
+        }
+
+        function renderAdminPanel() {
+            document.getElementById('adm-pending-prof-badge').textContent = appState.pendingProfiles.length;
+            document.getElementById('kpi-pending-profiles').textContent = appState.pendingProfiles.length;
+
+            const pendingPays = appState.payments.filter(p => p.status === 'pending');
+            document.getElementById('adm-pending-pay-badge').textContent = pendingPays.length;
+            document.getElementById('kpi-pending-payments').textContent = pendingPays.length;
+
+            // Profile Approval Queue
+            document.getElementById('admin-profile-queue').innerHTML = appState.pendingProfiles.length
+                ? appState.pendingProfiles.map(p => `
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">${p.regNo} • Completion: ${p.completion}%</span>
+                            <h4 class="font-extrabold text-slate-900 text-base mt-1">${p.name} (${p.gender}, ${p.age})</h4>
+                            <p class="text-xs text-slate-600">${p.city} • ${p.education} • ${p.profession} • Masked CNIC: <span class="font-mono">${p.cnicMasked}</span></p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="approveProfile(${p.id})" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Approve & Publish</button>
+                            <button onclick="rejectProfile(${p.id})" class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs">Reject / Request Fix</button>
+                        </div>
+                    </div>`).join('')
+                : '<div class="bg-white p-6 rounded-2xl border border-slate-200 text-xs text-slate-500">All submitted profiles have been reviewed.</div>';
+
+            // Payment Verification Queue
+            document.getElementById('admin-payments-queue').innerHTML = appState.payments.map(pay => `
+                <div class="bg-white p-5 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <span class="text-xs font-bold text-slate-500">${pay.id} • ${pay.regNo} (${pay.member})</span>
+                        <h4 class="font-extrabold text-slate-900">${pay.pkg}</h4>
+                        <p class="text-xs text-slate-600">Bank: <strong>${pay.bank}</strong> • TID: <strong class="font-mono">${pay.tid}</strong> • Date: ${pay.date}</p>
+                    </div>
+                    <div>
+                        ${pay.status === 'pending'
+                            ? `<button onclick="approvePayment('${pay.id}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Verify & Activate Membership</button>`
+                            : `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Verified & Activated</span>`
+                        }
+                    </div>
+                </div>
+            `).join('');
+
+            // Users & CNIC Vault Table
+            document.getElementById('admin-users-tbody').innerHTML = appState.adminUsers.map(u => `
+                <tr>
+                    <td class="px-5 py-3.5 font-mono font-bold text-xs text-slate-700">${u.regNo}</td>
+                    <td class="px-5 py-3.5 font-semibold text-slate-900">${u.name}</td>
+                    <td class="px-5 py-3.5 text-xs text-slate-600">${u.gender} • ${u.city}</td>
+                    <td class="px-5 py-3.5 font-mono text-xs text-slate-700">${u.cnicMasked}</td>
+                    <td class="px-5 py-3.5"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${u.status === 'Active' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${u.status}</span></td>
+                    <td class="px-5 py-3.5 text-right">
+                        <button onclick="openCnicCorrectionModal(${u.id})" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Correct CNIC</button>
+                    </td>
+                </tr>
+            `).join('');
+
+            // Audit Logs
+            document.getElementById('admin-audit-logs-list').innerHTML = appState.auditLogs.map(log => `
+                <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
+                    <div>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 text-amber-400 font-mono font-bold mr-2">${log.action}</span>
+                        <span class="font-semibold text-slate-800">${log.detail}</span>
+                    </div>
+                    <span class="text-slate-400 font-mono">${log.time} • ${log.admin}</span>
+                </div>
+            `).join('');
+
+            initAdminCharts();
+            lucide.createIcons();
+        }
+
+        function approveProfile(id) {
+            const idx = appState.pendingProfiles.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const prof = appState.pendingProfiles.splice(idx, 1)[0];
+
+            appState.profiles.push({
+                id: Date.now(), regNo: prof.regNo, name: prof.name, gender: prof.gender.toLowerCase(),
+                age: prof.age, city: prof.city, marital: 'Never Married', education: prof.education,
+                profession: prof.profession, income: 'PKR 160,000', height: "5'5\"", sect: 'Sunni',
+                whatsapp: '923001122334', approved: true, activePkg: true
+            });
+
+            appState.auditLogs.unshift({
+                time: '2026-11-25 18:22 PKT', admin: 'Super Admin (ADM-01)',
+                action: 'PROFILE_APPROVED', detail: `Approved ${prof.regNo} (${prof.name}). Now visible in search.`
+            });
+
+            showToast(`Profile ${prof.regNo} approved and published to directory.`, 'success');
+            renderPublicProfiles();
+            renderAdminPanel();
+        }
+
+        function rejectProfile(id) {
+            const idx = appState.pendingProfiles.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            const prof = appState.pendingProfiles.splice(idx, 1)[0];
+            showToast(`Profile ${prof.regNo} rejected with correction instructions.`, 'info');
+            renderAdminPanel();
+        }
+
+        function approvePayment(payId) {
+            const pay = appState.payments.find(p => p.id === payId);
+            if (!pay) return;
+            pay.status = 'approved';
+            appState.auditLogs.unshift({
+                time: '2026-11-25 18:22 PKT', admin: 'Super Admin (ADM-01)',
+                action: 'PAYMENT_VERIFIED', detail: `Verified ${pay.id} (${pay.tid}) for ${pay.regNo}. Membership activated.`
+            });
+            showToast(`Payment ${pay.id} verified! Membership activated for ${pay.member}.`, 'success');
+            renderAdminPanel();
+        }
+
+        function openCnicCorrectionModal(userId) {
+            const user = appState.adminUsers.find(u => u.id === userId);
+            if (!user) return;
+            document.getElementById('edit-cnic-user-id').value = user.id;
+            document.getElementById('edit-cnic-member-name').value = `${user.regNo} — ${user.name} (Current: ${user.cnicMasked})`;
+            document.getElementById('edit-cnic-new-val').value = '';
+            document.getElementById('edit-cnic-reason').value = '';
+            openModal('cnicModal');
+        }
+
+        function submitCnicCorrection(e) {
+            e.preventDefault();
+            const userId = parseInt(document.getElementById('edit-cnic-user-id').value, 10);
+            const newCnic = document.getElementById('edit-cnic-new-val').value;
+            const reason = document.getElementById('edit-cnic-reason').value;
+            const user = appState.adminUsers.find(u => u.id === userId);
+
+            const parts = newCnic.split('-');
+            const masked = `${parts[0]}-*******-${parts[2]}`;
+            user.cnicMasked = masked;
+
+            appState.auditLogs.unshift({
+                time: '2026-11-25 18:22 PKT',
+                admin: 'Super Admin (ADM-01)',
+                action: 'CNIC_CORRECTED',
+                detail: `Corrected CNIC for ${user.regNo} to ${masked}. Reason: "${reason}"`
+            });
+
+            closeModal('cnicModal');
+            showToast(`CNIC encrypted & updated for ${user.regNo}. Audit trail recorded.`, 'success');
+            renderAdminPanel();
+        }
+
+        function addUgcVideo(e) {
+            e.preventDefault();
+            const title = document.getElementById('ugc-title').value;
+            const location = document.getElementById('ugc-location').value;
+            appState.ugcVideos.unshift({ id: Date.now(), title, couple: 'Verified Bureau Member', location, duration: '02:00' });
+            document.getElementById('ugc-title').value = '';
+            renderPublicAll();
+            showToast('Approved UGC video published to selected pages.', 'success');
+        }
+
+        function initAdminCharts() {
+            if (chartsInitialized) return;
+            chartsInitialized = true;
+
+            new Chart(document.getElementById('adminGrowthChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+                    datasets: [
+                        { label: 'Approved Profiles', data: [420, 510, 640, 720, 850, 960], borderColor: '#2563EB', tension: 0.35 },
+                        { label: 'Accepted Rishtas', data: [180, 230, 290, 340, 410, 490], borderColor: '#059669', tension: 0.35 }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+
+            new Chart(document.getElementById('adminPackageChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Silver Starter', 'Gold Rishta Plan', 'Platinum Executive'],
+                    datasets: [{ data: [35, 48, 17], backgroundColor: ['#64748B', '#D97706', '#9F1239'] }]
+                },
+                options: { responsive: true, maintainAspectRatio: false }
+            });
+        }
+
+        // ==================== REGISTRATION & MODALS ====================
+        function handleNewRegistration(e) {
+            e.preventDefault();
+            const dob = new Date(document.getElementById('reg-dob').value);
+            const age = Math.floor((Date.now() - dob.getTime()) / (365.25 * 24 * 60 * 60 * 1000));
+            if (age < 18) {
+                showToast('Registration Rejected: Minimum legal registration age is 18 years.', 'error');
+                return;
+            }
+
+            const newReg = 'RIA-' + String(++appState.nextSequence).padStart(6, '0');
+            const name = document.getElementById('reg-name').value;
+            const gender = document.getElementById('reg-gender').value;
+            const city = document.getElementById('reg-city').value;
+            const cnic = document.getElementById('reg-cnic').value;
+            const parts = cnic.split('-');
+
+            appState.adminUsers.unshift({
+                id: Date.now(), regNo: newReg, name, gender: gender === 'male' ? 'Male' : 'Female',
+                city, cnicMasked: `${parts[0]}-*******-${parts[2]}`, status: 'Pending Approval'
+            });
+
+            closeModal('registerModal');
+            showToast(`Welcome ${name}! Assigned Unique ID: ${newReg}. Welcome email dispatched. Complete your profile for Admin review.`, 'success');
+        }
+
+        function submitPublicQuery(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToast('Inquiry submitted to Professional Rishta Support Desk. Ticket #PR-4091 created.', 'success');
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); lucide.createIcons(); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-900 border-emerald-700 text-white',
+                error: 'bg-rose-900 border-rose-700 text-white',
+                info: 'bg-slate-900 border-slate-700 text-white'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto p-4 rounded-2xl border shadow-2xl text-xs font-medium leading-relaxed transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 4200);
+        }
+
+        // ==================== INITIALIZE ON WINDOW LOAD ====================
+        window.onload = function () {
+            renderPublicAll();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
